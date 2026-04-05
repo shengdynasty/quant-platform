@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background-color: #030b1a;
+    color: #cdd8f5;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070f24;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1a2744;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00d4aa44;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-t-panel border border-t-border rounded-lg;
+  }
+  .card {
+    @apply bg-t-card border border-t-border rounded-lg p-4;
+  }
+  .btn-primary {
+    @apply bg-t-teal text-t-bg font-semibold px-4 py-2 rounded-md
+           hover:bg-opacity-90 active:scale-95 transition-all duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed text-sm;
+  }
+  .btn-secondary {
+    @apply border border-t-border text-t-muted px-4 py-2 rounded-md
+           hover:border-t-teal hover:text-t-teal transition-all duration-150
+           text-sm;
+  }
+  .input {
+    @apply bg-t-bg border border-t-border text-t-text rounded-md px-3 py-2 text-sm
+           focus:outline-none focus:border-t-teal focus:ring-1 focus:ring-t-teal
+           placeholder-t-muted w-full font-mono;
+  }
+  .label {
+    @apply text-t-muted text-xs uppercase tracking-wider font-medium mb-1 block;
+  }
+  .metric-card {
+    @apply card flex flex-col gap-1;
+  }
+  .metric-value {
+    @apply text-2xl font-mono font-bold text-t-text;
+  }
+  .metric-label {
+    @apply text-xs text-t-muted uppercase tracking-wider;
+  }
+  .section-title {
+    @apply text-t-teal text-xs uppercase tracking-widest font-semibold;
+  }
+  .table-row {
+    @apply border-b border-t-border hover:bg-t-hover transition-colors;
+  }
+  .tag {
+    @apply inline-block bg-t-teal bg-opacity-15 text-t-teal text-xs px-2 py-0.5 rounded-full font-mono;
+  }
+}
